@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>티츄 핵심 카드 카운터</title>
+<style>
+  body { font-family: Arial; background:#1e1e1e; color:white; text-align:center; }
+  h1 { margin-top:20px; }
+  .card-box { margin:15px; padding:15px; border:1px solid #444; border-radius:10px; display:inline-block; width:180px; }
+  button { margin:3px; padding:8px 12px; border:none; border-radius:6px; cursor:pointer; }
+  .mine { background:#4CAF50; color:white; }
+  .enemy { background:#f44336; color:white; }
+  .reset { background:#2196F3; color:white; padding:10px 20px; margin-top:20px; }
+  .log { margin-top:20px; display:flex; justify-content:space-around; }
+  .log div { width:40%; background:#2a2a2a; padding:10px; border-radius:10px; min-height:120px; }
+</style>
+</head>
+<body>
+
+<h1>🃏 티츄 핵심 카드 카운터</h1>
+
+<div id="cards"></div>
+
+<button class="reset" onclick="resetGame()">🔄 판 리셋</button>
+
+<div class="log">
+  <div>
+    <h3>🟢 우리 팀이 낸 카드</h3>
+    <ul id="myLog"></ul>
+  </div>
+  <div>
+    <h3>🔴 상대 팀이 낸 카드</h3>
+    <ul id="enemyLog"></ul>
+  </div>
+</div>
+
+<script>
+const initialCards = {
+  "🐉 용": 1,
+  "🐦 봉황": 1,
+  "🐕 개": 1,
+  "🀄 1": 1,
+  "A": 4,
+  "K": 4
+};
+
+let cards = {...initialCards};
+
+function renderCards() {
+  const container = document.getElementById("cards");
+  container.innerHTML = "";
+  
+  for (let card in cards) {
+    const div = document.createElement("div");
+    div.className = "card-box";
+    div.innerHTML = `
+      <h3>${card}</h3>
+      <p>남음: <span id="${card}">${cards[card]}</span></p>
+      <button class="mine" onclick="playCard('${card}', 'mine')">우리팀 사용</button>
+      <button class="enemy" onclick="playCard('${card}', 'enemy')">상대 사용</button>
+    `;
+    container.appendChild(div);
+  }
+}
+
+function playCard(card, team) {
+  if (cards[card] > 0) {
+    cards[card]--;
+    document.getElementById(card).innerText = cards[card];
+    
+    const log = document.createElement("li");
+    log.innerText = card;
+    
+    if (team === "mine") {
+      document.getElementById("myLog").appendChild(log);
+    } else {
+      document.getElementById("enemyLog").appendChild(log);
+    }
+  } else {
+    alert("이미 다 나온 카드!");
+  }
+}
+
+function resetGame() {
+  cards = {...initialCards};
+  renderCards();
+  document.getElementById("myLog").innerHTML = "";
+  document.getElementById("enemyLog").innerHTML = "";
+}
+
+renderCards();
+</script>
+
+</body>
+</html>
